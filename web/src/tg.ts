@@ -1,6 +1,10 @@
 // Thin wrapper around the Telegram WebApp SDK with safe fallbacks for the browser.
+// SDK собран в бандл (@twa-dev/sdk), а не грузится <script> с telegram.org: если telegram.org
+// недоступен из сети пользователя, внешний скрипт в <head> вешал запуск на белом экране.
+import TelegramWebApp from '@twa-dev/sdk';
+
 const w: any = typeof window !== 'undefined' ? (window as any) : {};
-export const WebApp = w.Telegram?.WebApp;
+export const WebApp: any = w.Telegram?.WebApp?.initData ? w.Telegram.WebApp : TelegramWebApp;
 
 export const initData: string = WebApp?.initData || '';
 
